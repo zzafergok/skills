@@ -264,7 +264,7 @@ ORDER BY pg_relation_size(indexrelid) DESC;
 
 ---
 
-## 10. Firestore Optimizasyon Notları (Talent Architect)
+## 10. Firestore Optimizasyon Notları
 
 Firestore, SQL veritabanı değil ama benzer prensipler geçerli:
 

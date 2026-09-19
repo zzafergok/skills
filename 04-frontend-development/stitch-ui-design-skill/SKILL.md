@@ -1,6 +1,6 @@
 ---
 name: stitch-ui-design-skill
-description: Expert guide for creating effective prompts for Google Stitch AI UI design tool. Use when designing UI/UX prototypes in Stitch, generating app interfaces, or creating web/mobile design mockups with AI assistance. This is a standalone tool skill, not tied to Talent Architect stack.
+description: Create effective prompts and iteration workflows for Google Stitch UI design. Use when generating or refining web and mobile interface concepts in Stitch; verify current Stitch capabilities before relying on a specific export or integration.
 ---
 
 # Google Stitch UI Design Skill

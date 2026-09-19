@@ -1,6 +1,6 @@
 ---
 name: office-to-markdown
-description: Convert Office documents (Word, Excel, PowerPoint, PDF) to Markdown using Microsoft's markitdown library. Use when extracting content from Office files for version control, AI processing, documentation archiving, or RAG corpus creation. Supports batch conversion, metadata preservation, and AI-enhanced image description via Claude.
+description: Convert Word, Excel, PowerPoint, PDF, and related files to Markdown with Microsoft's MarkItDown library. Use for text extraction, version control, archiving, or RAG preparation when layout fidelity is not the primary output; verify the installed MarkItDown version and conversion options.
 ---
 
 # Office → Markdown (markitdown)
@@ -98,21 +98,7 @@ Misyonumuz şudur...
 
 ## 5. Görsel İçin AI Entegrasyonu
 
-```python
-import anthropic
-from markitdown import MarkItDown
-
-client = anthropic.Anthropic()
-
-md = MarkItDown(
-    llm_client=client,
-    llm_model="claude-sonnet-4-20250514"
-)
-
-# Görsel içerikleri açıklamaya dönüştürür
-result = md.convert("diyagram.png")
-print(result.text_content)
-```
+MarkItDown sürümü destekliyorsa, projenin onayladığı multimodal sağlayıcıyı yapılandırarak görsel açıklaması eklenebilir. Sağlayıcı istemcisi ve model adı sürüme göre değişir; kurulu sürümün resmi API'sini kontrol et. Görsel içeriği harici bir sağlayıcıya göndermeden önce gizlilik, veri yerleşimi ve maliyet gereksinimlerini doğrula.
 
 ---
 
@@ -166,7 +152,6 @@ def archive_with_metadata(doc_path: str, archive_dir: str) -> str:
 
     filename = Path(doc_path).name
     output = f"""---
-source: {filename}
 converted: {datetime.now().strftime('%Y-%m-%d')}
 ---
 

@@ -1,13 +1,11 @@
 ---
 name: better-auth-skill
-description: Integrate Better Auth — the comprehensive TypeScript-first authentication framework. Use when implementing authentication with Better Auth library, setting up OAuth, email/password, 2FA, passkeys, organizations, or migrating from other auth solutions. Note: Talent Architect uses Firebase Auth; this skill is for projects using Better Auth.
+description: "Integrate Better Auth in TypeScript applications, including email and password, OAuth, two-factor authentication, passkeys, organizations, sessions, adapters, and migrations. Use only for projects that have selected or are evaluating Better Auth."
 ---
 
 # Better Auth Skill
 
-TypeScript-first, framework-agnostic authentication framework entegrasyon rehberi.
-
-**Önemli**: Talent Architect Firebase Auth kullanıyor. Bu skill Better Auth kullanan **ayrı projeler** içindir.
+TypeScript-first, framework-agnostic authentication framework entegrasyon rehberi. Önce mevcut projenin gerçekten Better Auth kullandığını veya değerlendirdiğini doğrula; farklı bir kimlik doğrulama çözümünü kendiliğinden değiştirme.
 
 Resmi dokümantasyon: https://better-auth.com/docs
 

@@ -1,6 +1,6 @@
 ---
 name: brainstorming-skill
-description: Turn ideas into fully formed designs and specifications through structured collaborative dialogue. Use BEFORE any creative or implementation work — when exploring feature ideas, designing user flows, evaluating approaches, or planning architecture. Prevents scope creep and ensures alignment before coding.
+description: Explore an idea through structured collaborative dialogue, alternatives, tradeoffs, and decision framing. Use when the user explicitly asks to brainstorm, compare approaches, shape a concept, or reduce uncertainty before design or implementation; do not delay a clear execution request with mandatory ideation.
 ---
 
 # Brainstorming Skill
@@ -104,26 +104,26 @@ Yaklaşım C — En Güçlü
 
 ---
 
-## 3. Talent Architect Bağlamı
+## 3. Proje Bağlamı
 
 Brainstorming yaparken şu soruları yanıtla:
 
 ```
-1. Hangi feature domain'i?
-   → features/{domain}/ altına mı gidecek?
+1. Hangi kullanıcı problemi ve domain etkileniyor?
+   → Mevcut modül veya sınır neresi?
 
 2. Kullanıcı yolculuğu nasıl?
    → Mevcut UI flow'a nasıl entegre olacak?
 
-3. AI kullanıyor mu?
-   → Anthropic mı, OpenRouter mı?
-   → Prompt stratejisi ne olacak?
+3. Harici servis veya AI kullanıyor mu?
+   → Sağlayıcı ve veri akışı nasıl seçilecek?
+   → Gizlilik, maliyet ve hata davranışı ne olacak?
 
-4. Subscription gerektiriyor mu?
-   → Free/Pro/Premium limitleri neler?
+4. Yetki veya plan kısıtı gerektiriyor mu?
+   → Erişim kuralları ve limitler neler?
 
-5. i18n?
-   → TR + EN key'leri planlanıyor mu?
+5. Yerelleştirme gerekiyor mu?
+   → Desteklenen diller ve uzun metin davranışı nedir?
 
 6. Monitoring?
    → Hangi event'ler loglanacak?

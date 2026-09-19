@@ -208,10 +208,10 @@ npx prisma db seed
 
 ---
 
-## 5. Firestore Seed (Talent Architect İçin)
+## 5. Firestore Seed Örneği
 
 ```typescript
-// scripts/seed-firestore.ts
+// Örnek konum: scripts/seed-firestore.ts
 import { initializeApp } from 'firebase/app'
 import { getFirestore, collection, addDoc, writeBatch, doc } from 'firebase/firestore'
 import { faker } from '@faker-js/faker'

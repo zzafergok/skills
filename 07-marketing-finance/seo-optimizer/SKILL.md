@@ -34,7 +34,7 @@ Primary keyword şu yerlerde geçmeli: başlık tag'i, H1, ilk paragrafın ilk 1
 
 ```html
 <!-- ✅ Anahtar kelime başta, 60 karakter altı, açıklayıcı -->
-<title>CV Oluşturma Rehberi 2024 — Talent Architect</title>
+<title>Ürün Kullanım Rehberi — Example Product</title>
 
 <!-- ❌ Çok uzun, keyword stuffing, jenerik -->
 <title>CV Oluştur CV Yap CV Hazırla CV Örneği CV Şablonu Online CV</title>
@@ -47,7 +47,7 @@ Next.js App Router'da:
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'CV Oluşturma Rehberi 2024 — Talent Architect',
+  title: 'Ürün Kullanım Rehberi — Example Product',
   description:
     'ATS uyumlu profesyonel CV nasıl oluşturulur? Adım adım rehber, şablonlar ve uzman ipuçları. 10 dakikada etkileyici CV hazırlayın.',
 }
@@ -130,7 +130,7 @@ export default function BlogPage({ post }: { post: BlogPost }) {
     },
     publisher: {
       '@type': 'Organization',
-      name: 'Talent Architect',
+      name: 'Example Product',
       logo: { '@type': 'ImageObject', url: 'https://example.com/logo.png ' },
     },
   }

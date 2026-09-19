@@ -171,22 +171,21 @@ Performans:
 
 ---
 
-## 5. Talent Architect Feature Planning
+## 5. Feature Planning
 
-Talent Architect'e yeni feature eklerken şu soruları yanıtla:
+Mevcut bir ürüne yeni özellik eklerken şu soruları yanıtla:
 
 ### Mimari Sorular
 
 ```
 1. Bu feature hangi domain'e ait?
-   → features/{domain}/server/ altına mı gidecek?
+   → Mevcut modül sınırı ve sahiplik neresi?
 
-2. Firebase'de ne depolanacak?
-   → Firestore collection adı ve document yapısı?
+2. Hangi veri depolanacak?
+   → Veri sahibi, şema, yaşam döngüsü ve migration ihtiyacı?
 
-3. AI kullanıyor mu?
-   → Anthropic SDK mi, OpenRouter mi?
-   → Rate limit gerekiyor mu?
+3. AI veya harici servis kullanıyor mu?
+   → Sağlayıcı seçimi, veri sınırı, maliyet ve rate limit?
 
 4. Subscription gerektirir mi?
    → Free tier limiti nedir?
@@ -198,14 +197,12 @@ Talent Architect'e yeni feature eklerken şu soruları yanıtla:
 
 ### Feature Checklist
 
-- [ ] `features/{feature}/` dizini oluşturuldu
-- [ ] `features/{feature}/server/` servis dosyası oluşturuldu
-- [ ] `features/{feature}/types.ts` type'ları tanımlandı
-- [ ] Firestore şema tasarlandı
-- [ ] API route handler yazıldı (`src/app/api/`)
+- [ ] Projenin mevcut modül yapısına uygun dosyalar belirlendi
+- [ ] Veri sözleşmeleri ve migration ihtiyacı tanımlandı
+- [ ] API veya entegrasyon sözleşmeleri belirlendi
 - [ ] Auth kontrolü eklenecek route'lar belirlendi
-- [ ] i18n key'leri TR + EN eklendi
-- [ ] `npm run locales:check` geçiyor
+- [ ] Desteklenen diller için yerelleştirme kapsamı belirlendi
+- [ ] Projenin yerelleştirme doğrulaması geçiyor
 - [ ] Monitoring event'leri tanımlandı
 - [ ] Subscription kontrolü eklendi (gerekiyorsa)
 

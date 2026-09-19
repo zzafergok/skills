@@ -255,9 +255,9 @@ await page.locator('button[type="submit"]').click()
 
 ---
 
-## 6. Talent Architect için Özel Test Senaryoları
+## 6. Uygulama Akışı Örnekleri
 
-### CV Yükleme Testi
+### Dosya Yükleme Testi
 
 ```javascript
 const { chromium } = require('playwright')
@@ -267,35 +267,33 @@ const path = require('path')
   const browser = await chromium.launch({ headless: false })
   const page = await browser.newPage()
 
-  await page.goto('http://localhost:3000/cv/upload')
+  await page.goto('http://localhost:3000/upload')
 
   const fileChooserPromise = page.waitForEvent('filechooser')
-  await page.click('[data-testid="upload-area"]')
+  await page.getByRole('button', { name: /upload/i }).click()
   const fileChooser = await fileChooserPromise
-  await fileChooser.setFiles(path.join(__dirname, 'test-cv.pdf'))
+  await fileChooser.setFiles(path.join(__dirname, 'fixture.pdf'))
 
   await page.waitForSelector('[data-testid="upload-success"]', { timeout: 30000 })
-  console.log('✅ CV yükleme başarılı')
+  console.log('✅ Dosya yükleme başarılı')
 
   await browser.close()
 })()
 ```
 
-### ATS Analiz Akışı Testi
+### Uzun Süren İşlem Testi
 
 ```javascript
 ;(async () => {
   const browser = await chromium.launch({ headless: false })
   const page = await browser.newPage()
 
-  await page.goto('http://localhost:3000/ats')
-  await page.fill('[data-testid="job-description"]', 'Senior Software Engineer...')
-  await page.click('[data-testid="analyze-button"]')
+  await page.goto('http://localhost:3000/analyze')
+  await page.getByLabel('Input').fill('Example input')
+  await page.getByRole('button', { name: /analyze/i }).click()
 
-  // AI analizi uzun sürebilir
-  await page.waitForSelector('[data-testid="ats-score"]', { timeout: 60000 })
-  const score = await page.textContent('[data-testid="ats-score"]')
-  console.log('✅ ATS skoru:', score)
+  await page.getByTestId('analysis-result').waitFor({ timeout: 60000 })
+  console.log('✅ İşlem tamamlandı')
 
   await browser.close()
 })()
