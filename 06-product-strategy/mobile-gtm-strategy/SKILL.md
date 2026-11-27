@@ -7,7 +7,6 @@ description: >
   Use when: planning an app launch, ASO, user acquisition, pricing strategy,
   competitor analysis, app marketing, App Store / Play Store optimisation,
   influencer campaigns, paid UA, CPI, ROAS, LTV:CAC ratio.
-allowed-tools: Read, Glob, Grep
 ---
 
 # Mobile GTM Strategy

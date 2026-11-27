@@ -7,7 +7,7 @@ description: Transform vague prompts into actionable specs using intelligent ana
 
 **Transform**: Vague intent → Structured specification (Memory-based, Direct Output)
 
-**Languages**: English + Chinese (中英文语义识别)
+**Languages**: Match the user's input language (defaults to English)
 
 ## Process (Internal → Direct Output)
 

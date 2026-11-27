@@ -7,7 +7,7 @@ description: >
   Use when: system documentation, architecture visualisation, technical
   onboarding, investor or stakeholder presentation, defining service boundaries,
   C4 context diagram, container diagram, component diagram, deployment diagram.
-allowed-tools: Read, Glob, Grep
+  For general non-mobile diagrams, use technical-diagram-expert.
 ---
 
 # C4 Mobile — Architecture Diagrams for Mobile Applications

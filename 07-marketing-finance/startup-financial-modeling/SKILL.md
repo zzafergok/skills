@@ -1,6 +1,6 @@
 ---
 name: startup-financial-modeling
-description: This skill should be used when the user asks to "create financial projections", "build a financial model", "forecast revenue", "calculate burn rate", "estimate runway", "model cash flow", or requests 3-5 year financial planning for a startup.
+description: Build 3-5 year startup financial models with revenue projections, cost structures, cash flow analysis, burn rate, and runway. Use for general SaaS or startup financial planning; use mobile-app-financial-planning for mobile subscription and app store unit economics.
 ---
 
 # Startup Financial Modeling

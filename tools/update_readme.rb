@@ -33,7 +33,7 @@ lines = [
   "",
   "```bash",
   "mkdir -p .agents/skills",
-  "ln -s /Users/zafergok/Documents/github/skills/08-engineering-quality/playwright-skill .agents/skills/playwright-skill",
+  "ln -s <path-to-skills-repo>/08-engineering-quality/playwright-skill .agents/skills/playwright-skill",
   "```",
   "",
   "Tüm koleksiyonu aynı anda etkinleştirmek yerine görevle ilgili küçük bir seçim kullan. Takım tarafından paylaşılacak proje skill'lerini repoya ekle; kişisel ve projeler arası skill'ler için kullanıcı kapsamını tercih et.",

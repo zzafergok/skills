@@ -9,6 +9,7 @@ description: >
   optimistic). Use when: building investor financial models, projecting MRR/ARR,
   calculating burn rate and runway, evaluating pricing tiers, planning headcount
   budgets, auditing subscription costs, or preparing for a funding round.
+  Use startup-financial-modeling for general non-mobile startups.
 ---
 
 # Mobile App Financial Planning
