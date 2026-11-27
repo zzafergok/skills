@@ -1,6 +1,6 @@
 ---
 name: technical-diagram-expert
-description: Create professional software architecture diagrams and visual documentation using C4 model diagrams (Context, Container, Component, Deployment, Dynamic) and Mermaid (flowcharts, sequence, ERD, state, Gantt). Use when documenting architecture, visualizing data flows, or creating C4/Mermaid diagrams.
+description: Create software architecture diagrams and visual documentation using C4 model diagrams (Context, Container, Component, Deployment, Dynamic) and Mermaid (flowcharts, sequence, ERD, state, Gantt), including mobile and Flutter backend templates. Use when documenting architecture, defining service boundaries, or visualizing data flows.
 ---
 
 # Technical Diagram Expert
@@ -11,27 +11,27 @@ Generate clear, accurate architecture diagrams and technical visualizations usin
 
 ### C4 Model (Architecture Documentation)
 
-| Level | Diagram | Audience | Shows | When to Create |
-| :---: | :--- | :--- | :--- | :--- |
-| 1 | `C4Context` | Everyone | System, users, external systems | Always for system docs |
-| 2 | `C4Container` | Technical | Apps, APIs, DBs, queues | Always for architecture |
-| 3 | `C4Component` | Developers | Internal modules/services | Only when adding clarity |
-| 4 | `C4Deployment` | DevOps/Infra | Runtime nodes, hosting, CDNs | Production/infra docs |
-| — | `C4Dynamic` | Technical | Numbered request/event flows | Complex runtime flows |
+| Level | Diagram        | Audience     | Shows                           | When to Create           |
+| :---: | :------------- | :----------- | :------------------------------ | :----------------------- |
+|   1   | `C4Context`    | Everyone     | System, users, external systems | Always for system docs   |
+|   2   | `C4Container`  | Technical    | Apps, APIs, DBs, queues         | Always for architecture  |
+|   3   | `C4Component`  | Developers   | Internal modules/services       | Only when adding clarity |
+|   4   | `C4Deployment` | DevOps/Infra | Runtime nodes, hosting, CDNs    | Production/infra docs    |
+|   —   | `C4Dynamic`    | Technical    | Numbered request/event flows    | Complex runtime flows    |
 
-> Rule of thumb: `C4Context` + `C4Container` are sufficient for most teams.
+> Rule of thumb: `C4Context` + `C4Container` are sufficient for most teams. Only draw `C4Component` for genuinely complex internal modules.
 
 ### General Mermaid Diagrams
 
-| Use Case | Mermaid Type |
-| :--- | :--- |
-| User/process flows, decision trees | `flowchart TD` / `flowchart LR` |
-| API & service-to-service interactions | `sequenceDiagram` |
-| Database / domain data models | `erDiagram` |
-| Lifecycle / state transitions | `stateDiagram-v2` |
-| Project timelines / milestones | `gantt` |
+| Use Case                              | Mermaid Type                    |
+| :------------------------------------ | :------------------------------ |
+| User/process flows, decision trees    | `flowchart TD` / `flowchart LR` |
+| API & service-to-service interactions | `sequenceDiagram`               |
+| Database / domain data models         | `erDiagram`                     |
+| Lifecycle / state transitions         | `stateDiagram-v2`               |
+| Project timelines / milestones        | `gantt`                         |
 
-## 2. C4 Mermaid Templates
+## 2. Core C4 & Sequence Templates
 
 ### System Context (Level 1)
 
@@ -72,11 +72,11 @@ C4Container
 sequenceDiagram
   autonumber
   participant U as Client
-  participant A as Next.js Route Handler
+  participant A as API Handler
   participant S as Service Layer
   participant D as Database
   U->>A: POST /api/resource (JSON)
-  A->>A: Verify session & Zod schema
+  A->>A: Verify session & input schema
   A->>S: Execute domain command
   S->>D: Persist record
   D-->>S: Created entity
@@ -84,9 +84,14 @@ sequenceDiagram
   A-->>U: 201 Created
 ```
 
-## 3. Quality Rules
+## 3. Mobile & Flutter C4 Reference
+
+For ready-to-use C4 Mermaid templates tailored to mobile/Flutter applications (mobile Context, Container with local DB + API gateway + push notifications, Flutter Component diagram, Production Deployment, and `docs/architecture/` file organization), see [references/c4-mobile.md](references/c4-mobile.md).
+
+## 4. Quality Rules
 
 - **Ground in reality:** Every container, route, and store must match actual files or approved design specs.
-- **Label every arrow:** Specify action and protocol (`Reads/Writes`, `HTTPS / JSON`, `Server Action`).
+- **Keep abstraction consistent:** Never mix Component-level detail into a Container diagram; denote external systems with `_Ext`.
+- **Label every arrow:** Specify verb + protocol (`Reads/Writes — SQL`, `HTTPS / JSON`, `Server Action`).
 - **Quote special characters:** Wrap labels containing parentheses or brackets in quotes (`id["Label (Detail)"]`).
 - **Keep readable:** Split diagrams exceeding ~12–15 nodes by bounded context or flow.
